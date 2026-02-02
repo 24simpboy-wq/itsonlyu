@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Letter for Lavincah</title>
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --bg: #ffccd5;
+            --envelope-tab: #ff758f;
+        }
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background-color: var(--primary);
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            z-index: 2;
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 4;
+            border-top: 140px solid var(--envelope-tab);
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .envelope::after {
+            content: "";
+            position: absolute;
+            z-index: 3;
+            width: 0;
+            height: 0;
+            border-top: 110px solid transparent;
+            border-right: 160px solid var(--primary);
+            border-bottom: 110px solid var(--primary);
+            border-left: 160px solid var(--primary);
+            border-radius: 0 0 10px 10px;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 290px;
+            height: 200px;
+            background: white;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.6s ease-in-out;
+            z-index: 1;
+            border-radius: 5px;
+            overflow-y: auto;
+        }
+
+        .letter h2 { color: var(--primary); margin-top: 0; font-size: 20px; }
+        .letter p { font-size: 14px; color: #444; margin: 5px 0; }
+
+        /* Photo Gallery inside the letter */
+        .gallery {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .gallery img {
+            width: 80px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 2px solid var(--bg);
+        }
+
+        /* Animation when Clicked */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .letter {
+            bottom: 80px;
+            height: 380px; /* Taller to show photos */
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 30px;
+            height: 30px;
+            background: #ff0000;
+            z-index: 6;
+            transform: translate(-50%, -20%) rotate(45deg);
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .heart:before, .heart:after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: #ff0000;
+            border-radius: 50%;
+        }
+
+        .heart:before { left: -15px; }
+        .heart:after { top: -15px; }
+
+        .envelope-wrapper.open .heart {
+            transform: translate(-50%, -150%) rotate(45deg) scale(0);
+        }
+
+        .instruction {
+            position: absolute;
+            bottom: 30px;
+            color: #c9184a;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" onclick="this.classList.toggle('open')">
+        <div class="envelope"></div>
+        <div class="letter">
+            <h2>For Lavincah ❤️</h2>
+            <p>I wanted to remind you how amazing you are.</p>
+            <div class="gallery">
+                <img src="photo1.jpg" alt="Lavincah 1">
+                <img src="photo2.jpg" alt="Lavincah 2">
+                <img src="photo3.jpg" alt="Lavincah 3">
+            </div>
+            <p style="margin-top:15px; font-style: italic;">"You're the best thing in my life."</p>
+        </div>
+        <div class="heart"></div>
+    </div>
+
+    <div class="instruction">Tap the heart to open, Lavincah!</div>
+
+</body>
+</html>
